@@ -204,7 +204,7 @@ bool IsHumanoidActor(RE::Actor* a_actor) {
 if (!a_actor) return false;
 if (a_actor->IsPlayerRef()) return true;
 auto* form = RE::TESForm::LookupByID(0x00013794);
-auto* actorTypeNPC = form ? form->AsRE::BGSKeyword() : nullptr;
+auto* actorTypeNPC = form ? form->As<RE::BGSKeyword>() : nullptr;
 return actorTypeNPC && a_actor->HasKeyword(actorTypeNPC);
 }
 float GetInventoryFillRatio(RE::Actor* a_actor) {
@@ -225,7 +225,7 @@ return a_obj.IsArmor();
 for (const auto& [item, data] : inv) {
 const auto& [count, entry] = data;
 if (count > 0 && entry && entry->IsWorn()) {
-if (auto* biped = item->AsRE::BGSBipedObjectForm()) {
+if (auto* biped = item->As<RE::BGSBipedObjectForm>()) {
 if (biped->HasPartOf(kTargetSlots) && !biped->HasPartOf(Slot::kShield)) {
 float w = item->GetWeight();
 if (biped->IsHeavyArmor()) {
@@ -257,14 +257,14 @@ RE::TESForm* rightHand = a_actor->GetEquippedObject(false);
 RE::TESForm* leftHand = a_actor->GetEquippedObject(true);
 if (rightHand) {
 outOccupiedHands++;
-if (auto* weightForm = rightHand->AsRE::TESWeightForm()) {
+if (auto* weightForm = rightHand->As<RE::TESWeightForm>()) {
 outWeight += weightForm->GetWeight();
 }
 }
 if (leftHand) {
 outOccupiedHands++;
 if (leftHand != rightHand) {
-if (auto* weightForm = leftHand->AsRE::TESWeightForm()) {
+if (auto* weightForm = leftHand->As<RE::TESWeightForm>()) {
 outWeight += weightForm->GetWeight();
 }
 }
