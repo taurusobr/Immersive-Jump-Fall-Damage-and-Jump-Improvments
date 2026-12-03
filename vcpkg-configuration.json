@@ -1,23 +1,17 @@
-name: Build SKSE Plugin
-
-on:
-  push:
-  workflow_dispatch:
-
-jobs:
-  build:
-    runs-on: windows-2022
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Configure CMake
-        run: cmake -B build -S . -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake"
-
-      - name: Build DLL
-        run: cmake --build build --config Release
-
-      - name: Upload DLL
-        uses: actions/upload-artifact@v4
-        with:
-          name: ImmersiveJump-Plugin
-          path: build/Release/*.dll
+{
+    "default-registry": {
+        "kind": "git",
+        "repository": "https://github.com",
+        "baseline": "6f29f12e82a8293156836ad81cc9bf5af41fe836"
+    },
+    "registries": [
+        {
+            "kind": "git",
+            "repository": "https://gitlab.com",
+            "baseline": "6fb127f7d425ae3cf3fab0f79005d907c885c0d8",
+            "packages": [
+                "commonlibsse-ng"
+            ]
+        }
+    ]
+}
