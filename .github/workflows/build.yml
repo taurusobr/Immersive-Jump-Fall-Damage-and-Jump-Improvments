@@ -10,8 +10,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Download CommonLibSSE-NG from GitHub
-        run: git clone --depth 1 "https://github.com" extern/CommonLibSSE-NG
+      - name: Download CommonLibSSE-NG
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh repo clone CharmedBaryon/CommonLibSSE-NG extern/CommonLibSSE-NG -- --depth 1
 
       - name: Configure CMake
         run: cmake -B build -S .
@@ -24,4 +26,5 @@ jobs:
         with:
           name: ImmersiveJump-Plugin
           path: build/Release/*.dll
+
 
