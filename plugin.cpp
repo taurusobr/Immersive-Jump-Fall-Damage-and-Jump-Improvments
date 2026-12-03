@@ -304,14 +304,14 @@ totalMod += basePenalty * (1.0f - (oneHanded / 100.0f) * 0.80f) - (oneHanded / 1
 }
 };
 if (rightHand) {
-if (auto* weap = rightHand->AsRE::TESObjectWEAP()) {
+if (auto* weap = rightHand->As<RE::TESObjectWEAP()) {
 evalWeapon(weap);
 }
 }
 if (leftHand && leftHand != rightHand) {
-if (auto* weap = leftHand->AsRE::TESObjectWEAP()) {
+if (auto* weap = leftHand->As<RE::TESObjectWEAP()) {
 evalWeapon(weap);
-} else if (auto* armor = leftHand->AsRE::TESObjectARMO()) {
+} else if (auto* armor = leftHand->As<RE::TESObjectARMO()) {
 // Щит в левой руке: тяжелый щит сбивает инерцию у новичка, но навык Блокирования превращает его в опору
 float blockSkill = std::clamp(av->GetActorValue(RE::ActorValue::kBlock), 0.0f, 100.0f);
 float w = armor->GetWeight();
@@ -518,8 +518,8 @@ RE::BSEventNotifyControl ProcessEvent(const HitEvent* a_event, HitSource*) overr
 if (!a_event || !a_event->target || !a_event->cause) {
 return RE::BSEventNotifyControl::kContinue;
 }
-auto* target = a_event->target->AsRE::Actor();
-auto* attacker = a_event->cause->AsRE::Actor();
+auto* target = a_event->target->As<RE::Actor();
+auto* attacker = a_event->cause->As<RE::Actor();
 if (!target || !attacker || !IsHumanoidActor(target)) {
 return RE::BSEventNotifyControl::kContinue;
 }
@@ -543,15 +543,15 @@ float pushImpulse = 0.8f;
 if (isBash) {
 float shieldWeight = 5.0f;
 if (auto* leftObj = attacker->GetEquippedObject(true)) {
-if (auto* wf = leftObj->AsRE::TESWeightForm()) shieldWeight = wf->GetWeight();
+if (auto* wf = leftObj->As<RE::TESWeightForm()) shieldWeight = wf->GetWeight();
 } else if (auto* rightObj = attacker->GetEquippedObject(false)) {
-if (auto* wf = rightObj->AsRE::TESWeightForm()) shieldWeight = wf->GetWeight();
+if (auto* wf = rightObj->As<RE::TESWeightForm()) shieldWeight = wf->GetWeight();
 }
 float blockSkill = attackerAV->GetActorValue(RE::ActorValue::kBlock);
 forceScore = (shieldWeight * 0.025f) + (blockSkill * 0.004f) + 0.25f;
 pushImpulse = 1.1f;
 } else if (auto* sourceForm = RE::TESForm::LookupByID(a_event->source)) {
-if (auto* weapon = sourceForm->AsRE::TESObjectWEAP()) {
+if (auto* weapon = sourceForm->As<RE::TESObjectWEAP()) {
 float weaponWeight = weapon->GetWeight();
 if (weapon->IsBow() || weapon->IsCrossbow()) {
 // Marksman (kArchery) — работает и с ванилью, и с Ordinator
@@ -568,7 +568,7 @@ pushImpulse = std::clamp(0.6f + (weaponWeight * 0.02f), 0.6f, 1.3f);
 } else {
 return RE::BSEventNotifyControl::kContinue;
 }
-} else if (auto* spell = sourceForm->AsRE::SpellItem()) {
+} else if (auto* spell = sourceForm->As<RE::SpellItem()) {
 if (!spell->IsHostile()) {
 return RE::BSEventNotifyControl::kContinue;
 }
@@ -632,7 +632,7 @@ RE::BSEventNotifyControl ProcessEvent(const AnimEvent* a_event, AnimSource*) ove
 if (!a_event || !a_event->holder) {
 return RE::BSEventNotifyControl::kContinue;
 }
-auto* actor = const_castRE::TESObjectREFR*(a_event->holder.get())->AsRE::Actor();
+auto* actor = const_castRE::TESObjectREFR*(a_event->holder.get())->As<RE::Actor();
 if (!actor || !IsHumanoidActor(actor) || actor->IsDead() || actor->IsOnMount()) {
 return RE::BSEventNotifyControl::kContinue;
 }
@@ -753,7 +753,7 @@ if (!a_event || !a_event->loaded) {
 return RE::BSEventNotifyControl::kContinue;
 }
 auto* form = RE::TESForm::LookupByID(a_event->formID);
-auto* actor = form ? form->AsRE::Actor() : nullptr;
+auto* actor = form ? form->As<RE::Actor() : nullptr;
 if (actor && IsHumanoidActor(actor)) {
 actor->AddAnimationGraphEventSink(JumpEventHandler::GetSingleton());
 }
