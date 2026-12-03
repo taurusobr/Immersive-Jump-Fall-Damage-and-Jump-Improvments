@@ -21,4 +21,3 @@ jobs:
         with:
           name: ImmersiveJump-Plugin
           path: build/Release/*.dll
-
