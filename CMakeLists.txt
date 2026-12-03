@@ -5,6 +5,7 @@ project(ImmersiveJump VERSION 1.0.0 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_FIND_PACKAGE_REDIRECTS_DIR "${CMAKE_BINARY_DIR}/_redirects")
+set(CMAKE_SKIP_INSTALL_RULES ON)
 
 include(FetchContent)
 
@@ -21,6 +22,8 @@ set(BUILD_TESTS OFF CACHE BOOL "" FORCE)
 set(ENABLE_SKYRIM_VR OFF CACHE BOOL "" FORCE)
 
 FetchContent_MakeAvailable(fmt spdlog rapidcsv xbyak)
+
+set(RAPIDCSV_INCLUDE_DIRS "${rapidcsv_SOURCE_DIR}/src" CACHE PATH "" FORCE)
 
 add_subdirectory(extern/CommonLibSSE-NG)
 
