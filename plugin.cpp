@@ -518,8 +518,8 @@ RE::BSEventNotifyControl ProcessEvent(const HitEvent* a_event, HitSource*) overr
 if (!a_event || !a_event->target || !a_event->cause) {
 return RE::BSEventNotifyControl::kContinue;
 }
-auto* target = a_event->target->As<RE::Actor();
-auto* attacker = a_event->cause->As<RE::Actor();
+auto* target = a_event->target->As<RE::Actor>();
+auto* attacker = a_event->cause->As<RE::Actor>();
 if (!target || !attacker || !IsHumanoidActor(target)) {
 return RE::BSEventNotifyControl::kContinue;
 }
@@ -632,7 +632,7 @@ RE::BSEventNotifyControl ProcessEvent(const AnimEvent* a_event, AnimSource*) ove
 if (!a_event || !a_event->holder) {
 return RE::BSEventNotifyControl::kContinue;
 }
-auto* actor = const_castRE::TESObjectREFR*(a_event->holder.get())->As<RE::Actor();
+auto* actor = const_castRE::TESObjectREFR*(a_event->holder.get())->As<RE::Actor>();
 if (!actor || !IsHumanoidActor(actor) || actor->IsDead() || actor->IsOnMount()) {
 return RE::BSEventNotifyControl::kContinue;
 }
@@ -753,7 +753,7 @@ if (!a_event || !a_event->loaded) {
 return RE::BSEventNotifyControl::kContinue;
 }
 auto* form = RE::TESForm::LookupByID(a_event->formID);
-auto* actor = form ? form->As<RE::Actor() : nullptr;
+auto* actor = form ? form->As<RE::Actor>() : nullptr;
 if (actor && IsHumanoidActor(actor)) {
 actor->AddAnimationGraphEventSink(JumpEventHandler::GetSingleton());
 }
