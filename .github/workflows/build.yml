@@ -13,7 +13,7 @@ jobs:
       - name: Download CommonLibSSE-NG
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh repo clone CharmedBaryon/CommonLibSSE-NG extern/CommonLibSSE-NG -- --depth 1
+        run: gh repo clone alandtse/CommonLibSSE-NG extern/CommonLibSSE-NG -- --depth 1 -b ng
 
       - name: Configure CMake
         run: cmake -B build -S .
