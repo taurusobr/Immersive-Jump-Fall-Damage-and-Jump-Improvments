@@ -16,7 +16,7 @@ FetchContent_Declare(fmt GIT_REPOSITORY "${GH_HOST}/fmtlib/fmt.git" GIT_TAG 11.0
 FetchContent_Declare(spdlog GIT_REPOSITORY "${GH_HOST}/gabime/spdlog.git" GIT_TAG v1.14.1 OVERRIDE_FIND_PACKAGE)
 FetchContent_Declare(rapidcsv GIT_REPOSITORY "${GH_HOST}/d99kris/rapidcsv.git" GIT_TAG v8.84 OVERRIDE_FIND_PACKAGE)
 FetchContent_Declare(xbyak GIT_REPOSITORY "${GH_HOST}/herumi/xbyak.git" GIT_TAG v7.07 OVERRIDE_FIND_PACKAGE) 
-FetchContent_Declare(directxtk GIT_REPOSITORY "${GH_HOST}/microsoft/DirectXTK.git" GIT_TAG dec2024 OVERRIDE_FIND_PACKAGE)
+FetchContent_Declare(directxtk GIT_REPOSITORY "${GH_HOST}/microsoft/DirectXTK.git" GIT_TAG main OVERRIDE_FIND_PACKAGE)
 
 set(SPDLOG_FMT_EXTERNAL ON CACHE BOOL "" FORCE)
 set(SPDLOG_WCHAR_TO_UTF8_SUPPORT ON CACHE BOOL "" FORCE) 
