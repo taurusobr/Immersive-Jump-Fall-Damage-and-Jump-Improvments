@@ -24,7 +24,8 @@ add_compile_definitions(SPDLOG_WCHAR_TO_UTF8_SUPPORT)
 set(BUILD_TESTS OFF CACHE BOOL "" FORCE)
 set(ENABLE_SKYRIM_VR OFF CACHE BOOL "" FORCE)
 
-FetchContent_MakeAvailable(fmt spdlog rapidcsv xbyak directxtk)
+FetchContent_MakeAvailable(fmt spdlog rapidcsv xbyak directxtk) 
+add_library(Microsoft::DirectXTK ALIAS DirectXTK)
 
 set(RAPIDCSV_INCLUDE_DIRS "${rapidcsv_SOURCE_DIR}/src" CACHE PATH "" FORCE)
 
