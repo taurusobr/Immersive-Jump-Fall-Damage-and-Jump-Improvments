@@ -8,7 +8,7 @@
 
 using AnimEvent = RE::BSAnimationGraphEvent;
 using HitEvent = RE::TESHitEvent;
-using LoadEvent = RE::TESObjectLoadedEvent;
+using LoadEvent = RE::TESObjectLoadedEvent;                  
 using AnimSink = RE::BSTEventSink<AnimEvent>;
 using HitSink = RE::BSTEventSink<HitEvent>;
 using LoadSink = RE::BSTEventSink<LoadEvent>;
@@ -35,7 +35,7 @@ namespace Config {
     inline float kBunnyhopHeightMult = 0.8f;
 
     // 4. Вес брони (4 слота), рук и влияние навыков доспехов
-    inline float kArmorWeightPenalty = 0.45f;
+    inline float kArmorWeightPenalty = 0.45f;        
     inline float kWeaponWeightPenalty = 0.65f;
     inline float kOccupiedHandPenalty = 6.0f;
     inline float kFreeHandsBonus = 10.0f;
@@ -217,7 +217,7 @@ return std::clamp(a_actor->GetWeight() / maxCarry, 0.0f, 1.0f);
 }
 ArmorProfile GetMainArmorProfile(RE::Actor* a_actor) {
 using Slot = RE::BGSBipedObjectForm::BipedObjectSlot;
-constexpr auto kTargetSlots = Slot::kHead | Slot::kHair | Slot::kBody | Slot::kHands | Slot::kFeet;
+constexpr std::uint32_t kTargetSlots = static_cast<std::uint32_t>(Slot::kHead) | static_cast<std::uint32_t>(Slot::kHair) | static_cast<std::uint32_t>(Slot::kBody) | static_cast<std::uint32_t>(Slot::kHands) | static_cast<std::uint32_t>(Slot::kFeet);
 ArmorProfile profile;
 auto inv = a_actor->GetInventory([](RE::TESBoundObject& a_obj) {
 return a_obj.IsArmor();
@@ -226,7 +226,7 @@ for (const auto& [item, data] : inv) {
 const auto& [count, entry] = data;
 if (count > 0 && entry && entry->IsWorn()) {
 if (auto* biped = item->As<RE::BGSBipedObjectForm>()) {
-if (biped->HasPartOf(kTargetSlots) && !biped->HasPartOf(Slot::kShield)) {
+const auto mask = static_cast<std::uint32_t>(biped->GetSlotMask()); if ((mask & kTargetSlots) != 0 && (mask & static_cast<std::uint32_t>(Slot::kShield)) == 0) {
 float w = item->GetWeight();
 if (biped->IsHeavyArmor()) {
 profile.rawHeavyWeight += w;
@@ -347,15 +347,15 @@ auto policy = vm->GetObjectHandlePolicy();
 if (policy) {
 auto handle = policy->GetHandleForObject(RE::Actor::FORMTYPE, a_target);
 if (handle != policy->EmptyHandle()) {
-RE::BSTSmartPointerRE::BSScript::Object obj;
+RE::BSTSmartPointer<RE::BSScript::Object> obj;
 if (vm->FindBoundObject(handle, "Actor", obj)) {
 RE::NiPoint3 startPos = a_target->GetPosition();
 RE::Actor* pusher = a_sourceActor ? a_sourceActor : a_target;
 float force = a_sourceActor ? a_pushForce : 0.0f;
 auto args = RE::MakeFunctionArguments(std::move(a_target), force);
-RE::BSTSmartPointerRE::BSScript::IStackCallbackFunctor callback;
+RE::BSTSmartPointer<RE::BSScript::IStackCallbackFunctor> callback;
 auto pusherHandle = policy->GetHandleForObject(RE::Actor::FORMTYPE, pusher);
-RE::BSTSmartPointerRE::BSScript::Object pusherObj;
+RE::BSTSmartPointer<RE::BSScript::Object> pusherObj;
 if (pusherHandle != policy->EmptyHandle() && vm->FindBoundObject(pusherHandle, "Actor", pusherObj)) {
 vm->DispatchMethodCall(pusherObj, "PushActorAway", args, callback);
 } else {
@@ -386,7 +386,7 @@ a_actor->SetPosition(clampedPos, true);
 }
 if (anchorIt->second.timer <= 0.0f) {
 if (a_actor->IsInRagdollState()) {
-a_actor->SetKnockState(RE::KNOCK_STATE_ENUM::kGetUp);
+a_actor->AsActorState()->actorState1.knockState = RE::KNOCK_STATE_ENUM::kGetUp;
 float getUpSpeed = GetUpSpeedMultiplier(a_actor);
 a_actor->SetGraphVariableFloat("SpeedSampled", getUpSpeed);
 g_GettingUpTimers[formID] = 1.6f;
@@ -420,7 +420,7 @@ avOwner->RestoreActorValue(RE::ACTOR_VALUE_MODIFIER::kDamage, RE::ActorValue::kS
 }
 }
 float currentStamina = avOwner->GetActorValue(RE::ActorValue::kStamina);
-bool isRunningOrSprinting = state->IsRunning() || state->IsSprinting();
+bool isRunningOrSprinting = a_actor->IsRunning() || state->IsSprinting();
 // Спотыкание при беге на нулевой стамине (учитывает и броню, и тяжесть/тип оружия в руках)
 if (currentStamina <= 1.0f && isRunningOrSprinting && a_actor->IsMoving()) {
 if (g_ActorCooldowns[formID] <= 0.0f) {
@@ -482,7 +482,7 @@ if (currentStamina > 0.0f) {
 float drain = Config::kOverEncumberedDrainPerSec * a_delta;
 avOwner->RestoreActorValue(RE::ACTOR_VALUE_MODIFIER::kDamage, RE::ActorValue::kStamina, -drain);
 } else {
-a_this->AsActorState()->SetRunning(false);
+a_this->AsActorState()->actorState1.running = 0;
 }
 }
 }
@@ -491,7 +491,7 @@ UpdateActorTimersAndExhaustion(a_this, a_delta);
 }
 static inline REL::Relocation<decltype(Update)> func;
 static void Install() {
-REL::Relocationstd::uintptr_t vtbl{ RE::VTABLE_PlayerCharacter[0] };
+REL::Relocation<std::uintptr_t> vtbl{ RE::VTABLE_PlayerCharacter[0] };
 func = vtbl.write_vfunc(0xAD, Update);
 }
 };
@@ -504,7 +504,7 @@ UpdateActorTimersAndExhaustion(a_this, a_delta);
 }
 static inline REL::Relocation<decltype(Update)> func;
 static void Install() {
-REL::Relocationstd::uintptr_t vtbl{ RE::VTABLE_Character[0] };
+REL::Relocation<std::uintptr_t> vtbl{ RE::VTABLE_Character[0] };
 func = vtbl.write_vfunc(0xAD, Update);
 }
 };
@@ -632,7 +632,7 @@ RE::BSEventNotifyControl ProcessEvent(const AnimEvent* a_event, AnimSource*) ove
 if (!a_event || !a_event->holder) {
 return RE::BSEventNotifyControl::kContinue;
 }
-auto* actor = const_castRE::TESObjectREFR*(a_event->holder.get())->As<RE::Actor>();
+auto* actor = const_cast<RE::TESObjectREFR*>(a_event->holder.get())->As<RE::Actor>();
 if (!actor || !IsHumanoidActor(actor) || actor->IsDead() || actor->IsOnMount()) {
 return RE::BSEventNotifyControl::kContinue;
 }
