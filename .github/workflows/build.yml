@@ -16,7 +16,7 @@ jobs:
         run: gh repo clone alandtse/CommonLibSSE-NG extern/CommonLibSSE-NG -- --depth 1 -b ng
 
       - name: Configure CMake
-        run: (Get-Content extern/CommonLibSSE-NG/CMakeLists.txt) -replace 'find_package\(directxtk', '# find_package(directxtk' | Set-Content extern/CommonLibSSE-NG/CMakeLists.txt; cmake -B build -S . -DENABLE_SKYRIM_VR=OFF -DBUILD_TESTS=OFF
+        run: (Get-Content extern/CommonLibSSE-NG/CMakeLists.txt) -replace 'find_package\(directxtk', '# find_package(directxtk' -replace 'Microsoft::DirectXTK', '' | Set-Content extern/CommonLibSSE-NG/CMakeLists.txt; cmake -B build -S . -DENABLE_SKYRIM_VR=OFF -DBUILD_TESTS=OFF
 
       - name: Build DLL
         run: cmake --build build --config Release
