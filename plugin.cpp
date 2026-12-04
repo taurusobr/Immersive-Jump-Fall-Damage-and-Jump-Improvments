@@ -1,4 +1,5 @@
-#include <SKSE/SKSE.h> #include <algorithm>
+#include <SKSE/SKSE.h>
+#include <algorithm>
 #include <cmath>
 #include <filesystem>
 #include <fstream>
@@ -779,7 +780,7 @@ player->AddAnimationGraphEventSink(JumpEventHandler::GetSingleton());
 }
 }
 }
-SKSEPluginInfo(.Version = { 1, 0, 0, 0 }, .Name = "ImmersiveJump", .Author = "taurusobr", .RuntimeCompatibility = SKSE::PluginCompatibility::AddressLibrary) SKSEPluginLoad(const SKSE::LoadInterface* a_skse) {
+SKSEPluginInfo(.Version = { 1, 0, 0, 0 }, .Name = "ImmersiveJump", .Author = "taurusobr", .RuntimeCompatibility = SKSE::PluginDeclaration::RuntimeCompatibility::AddressLibrary) SKSEPluginLoad(const SKSE::LoadInterface* a_skse) {
 SKSE::Init(a_skse);
 Config::LoadOrCreateINI();
 g_NormalPlayerFallHeight = Config::kBaseFallHeightMin;
