@@ -227,7 +227,7 @@ const auto& [count, entry] = data;
 if (count > 0 && entry && entry->IsWorn()) {
 if (auto* biped = item->As<RE::BGSBipedObjectForm>()) {
 const auto mask = static_cast<std::uint32_t>(biped->GetSlotMask()); if ((mask & kTargetSlots) != 0 && (mask & static_cast<std::uint32_t>(Slot::kShield)) == 0) {
-auto* wf = item->As<RE::TESWeightForm>(); float w = wf ? wf->GetWeight() : 0.0f;
+auto* wf = item->As<RE::TESWeightForm>(); float w = wf ? wf->weight : 0.0f;
 if (biped->IsHeavyArmor()) {
 profile.rawHeavyWeight += w;
 profile.hasHeavy = true;
@@ -258,14 +258,14 @@ RE::TESForm* leftHand = a_actor->GetEquippedObject(true);
 if (rightHand) {
 outOccupiedHands++;
 if (auto* weightForm = rightHand->As<RE::TESWeightForm>()) {
-outWeight += weightForm->GetWeight();
+outWeight += weightForm->weight;
 }
 }
 if (leftHand) {
 outOccupiedHands++;
 if (leftHand != rightHand) {
 if (auto* weightForm = leftHand->As<RE::TESWeightForm>()) {
-outWeight += weightForm->GetWeight();
+outWeight += weightForm->weight;
 }
 }
 }
@@ -282,7 +282,7 @@ return -0.08f; // Пустые руки — отличный баланс
 float totalMod = 0.0f;
 auto evalWeapon = [&](RE::TESObjectWEAP* weap) {
 if (!weap) return;
-float w = weap->GetWeight();
+float w = weap->weight;
 if (weap->IsBow()) {
 // Лук (Marksman / kArchery): легкий и маневренный, навык стрельбы дополнительно улучшает баланс
 float marksman = std::clamp(av->GetActorValue(RE::ActorValue::kArchery), 0.0f, 100.0f);
@@ -304,17 +304,17 @@ totalMod += basePenalty * (1.0f - (oneHanded / 100.0f) * 0.80f) - (oneHanded / 1
 }
 };
 if (rightHand) {
-if (auto* weap = rightHand->As<RE::TESObjectWEAP()) {
+if (auto* weap = rightHand->As<RE::TESObjectWEAP>()) {
 evalWeapon(weap);
 }
 }
 if (leftHand && leftHand != rightHand) {
-if (auto* weap = leftHand->As<RE::TESObjectWEAP()) {
+if (auto* weap = leftHand->As<RE::TESObjectWEAP>()) {
 evalWeapon(weap);
-} else if (auto* armor = leftHand->As<RE::TESObjectARMO()) {
+} else if (auto* armor = leftHand->As<RE::TESObjectARMO>()) {
 // Щит в левой руке: тяжелый щит сбивает инерцию у новичка, но навык Блокирования превращает его в опору
 float blockSkill = std::clamp(av->GetActorValue(RE::ActorValue::kBlock), 0.0f, 100.0f);
-auto* wf = armor->As<RE::TESWeightForm>(); float w = wf ? wf->GetWeight() : 0.0f;
+auto* wf = armor->As<RE::TESWeightForm>(); float w = wf ? wf->weight : 0.0f;
 totalMod += (w * 0.005f) * (1.0f - (blockSkill / 100.0f) * 0.90f) - (blockSkill / 100.0f) * 0.06f;
 }
 }
@@ -543,16 +543,16 @@ float pushImpulse = 0.8f;
 if (isBash) {
 float shieldWeight = 5.0f;
 if (auto* leftObj = attacker->GetEquippedObject(true)) {
-if (auto* wf = leftObj->As<RE::TESWeightForm()) shieldWeight = wf->GetWeight();
+if (auto* wf = leftObj->As<RE::TESWeightForm>()) shieldWeight = wf->weight;
 } else if (auto* rightObj = attacker->GetEquippedObject(false)) {
-if (auto* wf = rightObj->As<RE::TESWeightForm()) shieldWeight = wf->GetWeight();
+if (auto* wf = rightObj->As<RE::TESWeightForm>()) shieldWeight = wf->weight;
 }
 float blockSkill = attackerAV->GetActorValue(RE::ActorValue::kBlock);
 forceScore = (shieldWeight * 0.025f) + (blockSkill * 0.004f) + 0.25f;
 pushImpulse = 1.1f;
 } else if (auto* sourceForm = RE::TESForm::LookupByID(a_event->source)) {
-if (auto* weapon = sourceForm->As<RE::TESObjectWEAP()) {
-float weaponWeight = weapon->GetWeight();
+if (auto* weapon = sourceForm->As<RE::TESObjectWEAP>()) {
+float weaponWeight = weapon->weight;
 if (weapon->IsBow() || weapon->IsCrossbow()) {
 // Marksman (kArchery) — работает и с ванилью, и с Ordinator
 float marksmanSkill = attackerAV->GetActorValue(RE::ActorValue::kArchery);
@@ -568,7 +568,7 @@ pushImpulse = std::clamp(0.6f + (weaponWeight * 0.02f), 0.6f, 1.3f);
 } else {
 return RE::BSEventNotifyControl::kContinue;
 }
-} else if (auto* spell = sourceForm->As<RE::SpellItem()) {
+} else if (auto* spell = sourceForm->As<RE::SpellItem>()) {
 if (!spell->IsHostile()) {
 return RE::BSEventNotifyControl::kContinue;
 }
