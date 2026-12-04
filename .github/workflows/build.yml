@@ -16,7 +16,7 @@ jobs:
         run: gh repo clone alandtse/CommonLibSSE-NG extern/CommonLibSSE-NG -- --depth 1 -b ng
 
       - name: Configure CMake
-        run: cmake -B build -S .
+        run: cmake -B build -S . -DENABLE_SKYRIM_VR=OFF -DBUILD_TESTS=OFF -DCMAKE_DISABLE_FIND_PACKAGE_directxtk=TRUE
 
       - name: Build DLL
         run: cmake --build build --config Release
