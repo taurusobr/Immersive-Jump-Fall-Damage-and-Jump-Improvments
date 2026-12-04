@@ -1,3 +1,4 @@
+cmake
 cmake_minimum_required(VERSION 3.24)
 
 project(ImmersiveJump VERSION 1.0.0 LANGUAGES CXX)
@@ -18,6 +19,7 @@ FetchContent_Declare(rapidcsv GIT_REPOSITORY "${GH_HOST}/d99kris/rapidcsv.git" G
 FetchContent_Declare(xbyak GIT_REPOSITORY "${GH_HOST}/herumi/xbyak.git" GIT_TAG v7.07 OVERRIDE_FIND_PACKAGE)
 
 set(SPDLOG_FMT_EXTERNAL ON CACHE BOOL "" FORCE)
+set(SPDLOG_WCHAR_TO_UTF8_SUPPORT ON CACHE BOOL "" FORCE)
 set(BUILD_TESTS OFF CACHE BOOL "" FORCE)
 set(ENABLE_SKYRIM_VR OFF CACHE BOOL "" FORCE)
 
@@ -43,7 +45,6 @@ target_compile_definitions(${PROJECT_NAME} PRIVATE
     UNICODE
     _UNICODE
 )
-
 
 
 
