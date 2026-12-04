@@ -213,7 +213,7 @@ auto* av = a_actor->AsActorValueOwner();
 if (!av) return 0.0f;
 float maxCarry = av->GetActorValue(RE::ActorValue::kCarryWeight);
 if (maxCarry <= 0.0f) return 0.0f;
-return std::clamp(a_actor->GetWeight() / maxCarry, 0.0f, 1.0f);
+return std::clamp(av->GetActorValue(RE::ActorValue::kInventoryWeight) / maxCarry, 0.0f, 1.0f);
 }
 ArmorProfile GetMainArmorProfile(RE::Actor* a_actor) {
 using Slot = RE::BGSBipedObjectForm::BipedObjectSlot;
@@ -227,7 +227,7 @@ const auto& [count, entry] = data;
 if (count > 0 && entry && entry->IsWorn()) {
 if (auto* biped = item->As<RE::BGSBipedObjectForm>()) {
 const auto mask = static_cast<std::uint32_t>(biped->GetSlotMask()); if ((mask & kTargetSlots) != 0 && (mask & static_cast<std::uint32_t>(Slot::kShield)) == 0) {
-float w = item->GetWeight();
+auto* wf = item->As<RE::TESWeightForm>(); float w = wf ? wf->GetWeight() : 0.0f;
 if (biped->IsHeavyArmor()) {
 profile.rawHeavyWeight += w;
 profile.hasHeavy = true;
@@ -314,7 +314,7 @@ evalWeapon(weap);
 } else if (auto* armor = leftHand->As<RE::TESObjectARMO()) {
 // Щит в левой руке: тяжелый щит сбивает инерцию у новичка, но навык Блокирования превращает его в опору
 float blockSkill = std::clamp(av->GetActorValue(RE::ActorValue::kBlock), 0.0f, 100.0f);
-float w = armor->GetWeight();
+auto* wf = armor->As<RE::TESWeightForm>(); float w = wf ? wf->GetWeight() : 0.0f;
 totalMod += (w * 0.005f) * (1.0f - (blockSkill / 100.0f) * 0.90f) - (blockSkill / 100.0f) * 0.06f;
 }
 }
