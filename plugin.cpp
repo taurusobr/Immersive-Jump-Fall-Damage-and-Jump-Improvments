@@ -352,7 +352,7 @@ if (vm->FindBoundObject(handle, "Actor", obj)) {
 RE::NiPoint3 startPos = a_target->GetPosition();
 RE::Actor* pusher = a_sourceActor ? a_sourceActor : a_target;
 float force = a_sourceActor ? a_pushForce : 0.0f;
-auto args = RE::MakeFunctionArguments(std::move(a_target), force);
+auto args = RE::MakeFunctionArguments(std::move(a_target), std::move(force));
 RE::BSTSmartPointer<RE::BSScript::IStackCallbackFunctor> callback;
 auto pusherHandle = policy->GetHandleForObject(RE::Actor::FORMTYPE, pusher);
 RE::BSTSmartPointer<RE::BSScript::Object> pusherObj;
