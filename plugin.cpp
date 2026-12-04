@@ -632,7 +632,7 @@ RE::BSEventNotifyControl ProcessEvent(const AnimEvent* a_event, AnimSource*) ove
 if (!a_event || !a_event->holder) {
 return RE::BSEventNotifyControl::kContinue;
 }
-auto* actor = const_cast<RE::TESObjectREFR*>(a_event->holder.get())->As<RE::Actor>();
+auto* actor = const_cast<RE::TESObjectREFR*>(a_event->holder)->As<RE::Actor>();
 if (!actor || !IsHumanoidActor(actor) || actor->IsDead() || actor->IsOnMount()) {
 return RE::BSEventNotifyControl::kContinue;
 }
